@@ -128,6 +128,23 @@ Flash or hold a color on top of any effect for:
 - **Built-in updater:** Lumina checks for updates and installs them with one click.
 - **Welcome animation:** a quick sweep across your setup when Lumina starts, so you can see it has your lights.
 
+<!-- whats-new:start -->
+## What's new in 0.14.0
+
+**Automations.** Automate › Automations lets you tell Lumina what to do and when: *when* something happens, *only if* some things are true, *then* do these.
+- **Triggers:** an app comes to the front or leaves it, a time of day, sunrise or sunset, Lumina starting, locking or unlocking, going idle or coming back, a notification, a game event, the music dropping, a low mouse or headset battery, or your GPU temperature or CPU/GPU load going above a level.
+- **Conditions:** between times, on certain days, an app is (or isn't) in front, a profile is active, the lights are on or off.
+- **Actions:** switch profile, change effect, set brightness, turn the lights on, off or toggle, flash a color, or apply a preset.
+
+Each automation has a Test button, and there are examples to start from. Your app rules, schedules and alerts keep working alongside them.
+
+**Welcome animation.** When Lumina starts and finds your devices, a quick sweep runs across your setup, so you can see it has your lights. Turn it off or replay it under Settings › Startup.
+
+**Share to the gallery.** Library › Scenes has a new **Share to the gallery** button. It opens a ready-to-send suggestion on GitHub with your scene's code, and featured community scenes show up in the Library.
+
+See the [changelog](CHANGELOG.md) for every version.
+<!-- whats-new:end -->
+
 ---
 
 ## Installation
@@ -143,6 +160,17 @@ Flash or hold a color on top of any effect for:
    - If Windows SmartScreen says it "protected your PC", click **More info**, then **Run anyway**.
 4. Lumina opens and walks you through a short setup: your devices, their names, your layout, and starting with Windows.
 
+### Install with winget
+<!-- winget-note:start -->
+*Lumina's winget listing is new and waiting for Microsoft's approval. Until then, use the installer above.*
+
+<!-- winget-note:end -->
+Open Terminal or PowerShell and run:
+
+```powershell
+winget install Frosty9999.Lumina
+```
+
 ### First steps
 1. **Close other RGB software** (SignalRGB, iCUE, Armoury Crate, Polychrome and so on). Only one program can drive a device at a time. Lumina's **Devices** page warns you about anything that's still running or set to start with Windows.
    - **Razer Synapse** can stay installed for your mouse and keyboard settings. If it takes over other brands' lighting, turn that brand off under **Chroma Connect** in Synapse.
@@ -151,7 +179,7 @@ Flash or hold a color on top of any effect for:
 4. On **Lighting**, pick an effect, and you're done.
 
 ### Updating
-Lumina checks for new versions when it starts and asks before installing. You can also check any time from **Settings**.
+Lumina checks for new versions when it starts and asks before installing. You can also check any time from **Settings**. If you installed with winget, `winget upgrade Frosty9999.Lumina` works too.
 
 ### Uninstalling
 Use **Windows Settings › Apps › Installed apps › Lumina › Uninstall**. This also removes Lumina's background OpenRGB task.
@@ -203,4 +231,4 @@ Lumina works entirely on your PC:
 
 Lumina bundles an unmodified copy of [OpenRGB](https://openrgb.org) 1.1, licensed GPL-2.0-or-later ([source for that release](https://codeberg.org/OpenRGB/OpenRGB/src/tag/release_1.1)). Thanks to the OpenRGB project and everyone who contributes device support to it.
 
-See the [Releases](https://github.com/Frosty9999/Lumina/releases) page for what's new in each version.
+See the [changelog](CHANGELOG.md) for what's new in each version.

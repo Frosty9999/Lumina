@@ -61,6 +61,13 @@
   .step b { display: block; }
   .step span { color: var(--muted); font-size: 15px; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .notes { max-width: 820px; color: var(--muted); font-size: 15.5px; }
+  .notes p { margin: 0 0 12px; color: var(--muted); font-size: inherit; }
+  .notes b { color: var(--text); }
+  .notes ul { margin: 0 0 14px; padding-left: 20px; }
+  .notes li { margin-bottom: 4px; }
+  .notes > :last-child { margin-bottom: 0; }
+  .more { margin: 16px 0 0; font-size: 14px; color: var(--faint); }
   footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--faint); font-size: 14px; }
   code { background: var(--surface-2); padding: 1px 6px; border-radius: 6px; font-size: 0.92em; }
   @media (max-width: 820px) {
@@ -76,6 +83,7 @@
       <a class="brand" href="#"><span class="logo"></span> Lumina</a>
       <span class="grow"></span>
       <a class="link" href="#features">Features</a>
+      <a class="link" href="#whats-new">What's new</a>
       <a class="link" href="#install">Install</a>
       <a class="link" href="https://github.com/Frosty9999/Lumina">GitHub</a>
     </nav>
@@ -87,7 +95,7 @@
         <a class="btn primary" href="https://github.com/Frosty9999/Lumina/releases/latest">Download for Windows</a>
         <a class="btn ghost" href="https://github.com/Frosty9999/Lumina">View on GitHub</a>
       </div>
-      <div class="note">Free · Windows 10 and 11 · Updates itself</div>
+      <div class="note">Version <!-- version -->0.14.0<!-- /version --> · Free · Windows 10 and 11 · Updates itself</div>
       <div class="demo"><img src="img/demo.gif" alt="Lumina cycling through effects: aurora, fluid, lava lamp, lightning, comets, fireworks, kaleidoscope and holiday lights"></div>
     </header>
   </div>
@@ -161,13 +169,33 @@
     </div>
   </section>
 
+  <section id="whats-new">
+    <div class="wrap">
+      <h2>What's new in <!-- version -->0.14.0<!-- /version --></h2>
+      <div class="card notes">
+<!-- whats-new:start -->
+        <p><b>Automations.</b> Automate › Automations lets you tell Lumina what to do and when: <i>when</i> something happens, <i>only if</i> some things are true, <i>then</i> do these.</p>
+        <ul>
+        <li><b>Triggers:</b> an app comes to the front or leaves it, a time of day, sunrise or sunset, Lumina starting, locking or unlocking, going idle or coming back, a notification, a game event, the music dropping, a low mouse or headset battery, or your GPU temperature or CPU/GPU load going above a level.</li>
+        <li><b>Conditions:</b> between times, on certain days, an app is (or isn&#39;t) in front, a profile is active, the lights are on or off.</li>
+        <li><b>Actions:</b> switch profile, change effect, set brightness, turn the lights on, off or toggle, flash a color, or apply a preset.</li>
+        </ul>
+        <p>Each automation has a Test button, and there are examples to start from. Your app rules, schedules and alerts keep working alongside them.</p>
+        <p><b>Welcome animation.</b> When Lumina starts and finds your devices, a quick sweep runs across your setup, so you can see it has your lights. Turn it off or replay it under Settings › Startup.</p>
+        <p><b>Share to the gallery.</b> Library › Scenes has a new <b>Share to the gallery</b> button. It opens a ready-to-send suggestion on GitHub with your scene&#39;s code, and featured community scenes show up in the Library.</p>
+<!-- whats-new:end -->
+      </div>
+      <p class="more"><a href="https://github.com/Frosty9999/Lumina/blob/main/CHANGELOG.md">Every version's changes</a> · <a href="https://github.com/Frosty9999/Lumina/releases">All releases</a></p>
+    </div>
+  </section>
+
   <section id="install">
     <div class="wrap two">
       <div>
         <h2>Install in a minute</h2>
         <div class="steps">
           <div class="step"><div><b>Download the installer</b><span>Get <code>Lumina_x.y.z_x64-setup.exe</code> from the <a href="https://github.com/Frosty9999/Lumina/releases/latest">latest release</a>.</span></div></div>
-          <div class="step"><div><b>Run it</b><span>Windows asks for permission, since Lumina installs for all users. If SmartScreen appears, choose More info › Run anyway.</span></div></div>
+          <div class="step"><div><b>Run it</b><span>Windows asks for permission, since Lumina installs for all users. If SmartScreen appears, choose More info › Run anyway. Or install from a terminal with <code>winget install Frosty9999.Lumina</code><!-- winget-note:start --> (once Microsoft approves the new listing)<!-- winget-note:end -->.</span></div></div>
           <div class="step"><div><b>Close other RGB apps</b><span>Only one program can drive a device at a time. Lumina warns you about anything still running.</span></div></div>
           <div class="step"><div><b>Lay out your devices and pick an effect</b><span>A short setup walks you through it. Lumina then starts with Windows and stays in the tray.</span></div></div>
         </div>

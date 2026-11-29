@@ -2,6 +2,16 @@
 
 Lumina was a project of mine I wanted to put together simply for the aspect of being able to customize and advance this going forward. What is shown now is only the beginning for Lumina, and we hope you enjoy! Check the [Releases](https://github.com/Frosty9999/Lumina/releases) tab for the latest updates.
 
+<p align="center">
+  <img src="docs/img/demo.gif" width="720" alt="Lumina cycling through effects: aurora, fluid, lava lamp, lightning, comets, fireworks, kaleidoscope and holiday lights">
+</p>
+
+<p align="center">
+  <a href="https://github.com/Frosty9999/Lumina/releases/latest"><b>Download for Windows</b></a> ·
+  <a href="https://frosty9999.github.io/Lumina/">Website</a> ·
+  <a href="https://github.com/Frosty9999/Lumina/releases">All releases</a>
+</p>
+
 ---
 
 ## What is Lumina?
@@ -17,9 +27,20 @@ It runs quietly in the system tray and starts with Windows. It's built to be lig
 - **51 built-in effects**, from calm ambience to music visualizers, plus a **shader editor** for writing your own.
 - **Layers and zones:** stack effects with blend modes, give your keyboard and mouse their own lighting, and save it all as profiles.
 - **Reacts to everything:** music (beats, build-ups and drops, per-app audio), the screen (bias light, any game's health bar), games, notifications and system sensors.
-- **Smart and automatic:** app rules, schedules, sunrise and sunset, idle dimming, lights off when you lock or sleep, and Steam game themes.
+- **Smart and automatic:** an automations editor ("when this happens, only if that's true, do this"), app rules, schedules, sunrise and sunset, idle dimming, lights off when you lock or sleep, and Steam game themes.
 - **Control it from anywhere:** a phone remote, Claude (AI), or your own scripts through the Lumina API.
 - **Works with your other gear:** OpenRGB-supported hardware (bundled, nothing extra to run), Windows Dynamic Lighting, Govee, WLED and Philips Hue.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![The Lighting page with the Aurora effect](docs/img/lighting.png) | ![The Automations editor](docs/img/automations.png) |
+| **Lighting:** pick an effect and make it yours | **Automations:** rules that read like sentences |
+| ![The shader editor](docs/img/shader.png) | ![Featured scenes in the Library](docs/img/scenes.png) |
+| **Shaders:** write your own GPU effects | **Scenes:** share and try lighting in one click |
+
+<p align="center"><img src="docs/img/view3d.png" width="720" alt="The 3D view of a layout"><br><b>3D layouts:</b> effects that travel through your case</p>
 
 ---
 
@@ -75,6 +96,7 @@ Write your own effect as a GPU shader, in the `mainImage` style used on popular 
 - **Game themes:** while a Steam game is in front, your lighting takes on the colors of its cover art.
 
 ### Automation
+- **Automations editor:** *when* something happens, *only if* some things are true, *then* do these. Triggers include apps opening or closing, a time, sunrise or sunset, Lumina starting, locking and unlocking, going idle, notifications, game events, the music dropping, low wireless batteries, and GPU temperature or CPU/GPU load. Conditions cover times, days, the app in front, the active profile and whether the lights are on. Actions switch profiles, change effects, set brightness, turn the lights on or off, flash a color or apply a preset.
 - **App rules:** switch profiles when an app is in front.
 - **Schedules** by time of day or at sunrise and sunset, plus **idle dimming**.
 - **When you step away:** lights off or dimmed when you lock the PC or the screens turn off, and dark during sleep and shutdown.
@@ -95,7 +117,7 @@ Flash or hold a color on top of any effect for:
 
 ### Sharing
 - **Scene codes:** turn your effect, settings and layers into a short code anyone can paste into their Lumina.
-- **Featured scenes** built in to try.
+- **Featured scenes** built in to try, plus a **community gallery**: use **Share to the gallery** in the app to suggest yours (see [`gallery/`](gallery)).
 - **Export and import** profiles, layouts and presets as a file.
 
 ### Reliability
@@ -104,6 +126,7 @@ Flash or hold a color on top of any effect for:
 - **Conflict warnings** for other lighting software that can fight Lumina for a device, such as SignalRGB, Razer Synapse's Chroma Connect, iCUE, Armoury Crate and Windows Dynamic Lighting.
 - Lumina **takes control back** if another app grabs a device at startup, after you unlock, or after sleep, and **restarts OpenRGB** if it stops.
 - **Built-in updater:** Lumina checks for updates and installs them with one click.
+- **Welcome animation:** a quick sweep across your setup when Lumina starts, so you can see it has your lights.
 
 ---
 

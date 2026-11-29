@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "scenes": [
+    {
+      "name": "Ember Glow",
+      "description": "Low firelight with sparks drifting up through it.",
+      "author": "Lumina",
+      "effectId": "fire",
+      "params": { "palette": "ember" },
+      "layers": [{ "effectId": "fireflies", "params": { "glow": "#ffb36b", "count": 18, "background": "#000000" }, "blend": "screen", "opacity": 0.7 }]
+    },
+    {
+      "name": "Synthwave",
+      "description": "A sunset kaleidoscope with neon comets racing over it.",
+      "author": "Lumina",
+      "effectId": "kaleidoscope",
+      "params": { "palette": "sunset", "speed": 0.15 },
+      "layers": [{ "effectId": "comets", "params": { "palette": "neon", "count": 3, "background": "#000000" }, "blend": "screen", "opacity": 0.8 }]
+    },
+    {
+      "name": "Rainy Night",
+      "description": "Steady rain with a storm rumbling now and then.",
+      "author": "Lumina",
+      "effectId": "rain",
+      "params": {},
+      "layers": [{ "effectId": "lightning", "params": { "every": 9 }, "blend": "screen", "opacity": 0.6 }]
+    },
+    {
+      "name": "Forest Morning",
+      "description": "Green aurora light with fireflies still out.",
+      "author": "Lumina",
+      "effectId": "aurora",
+      "params": { "palette": "forest" },
+      "layers": [{ "effectId": "fireflies", "params": { "count": 20, "background": "#000000" }, "blend": "screen", "opacity": 0.8 }]
+    },
+    {
+      "name": "Arctic",
+      "description": "Snow falling under an icy aurora.",
+      "author": "Lumina",
+      "effectId": "snow",
+      "params": { "amount": 45 },
+      "layers": [{ "effectId": "aurora", "params": { "palette": "ice" }, "blend": "screen", "opacity": 0.5 }]
+    },
+    {
+      "name": "Disco",
+      "description": "Candy-colored steps on every beat, with fireworks on top.",
+      "author": "Lumina",
+      "effectId": "beat-steps",
+      "params": { "palette": "candy" },
+      "layers": [{ "effectId": "fireworks", "params": { "beats": true, "palette": "candy", "trail": 0.6 }, "blend": "screen", "opacity": 0.8 }]
+    }
+  ]
+}

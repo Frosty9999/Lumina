@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumina — one app for all your RGB</title>
+<meta name="description" content="Lumina runs all your RGB lighting from one Windows app: 51 effects, music, screen and game-reactive lighting, layers and zones, automations, OpenRGB built in, plus Govee, WLED and Philips Hue.">
+<meta property="og:title" content="Lumina — one app for all your RGB">
+<meta property="og:description" content="Motherboard, RAM, GPU, fans, keyboard, mouse and room lights, all in one app. Free for Windows.">
+<meta property="og:image" content="img/lighting.png">
+<style>
+  :root {
+    --bg: #0a0b0f; --surface: #11131a; --surface-2: #171a23; --line: #242836; --text: #eceef4; --muted: #9aa1b2; --faint: #636a7d;
+    --accent: #ff6a3d; --accent-2: #2fd6b4; --radius: 14px;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif; }
+  a { color: var(--accent-2); }
+  .wrap { width: min(1120px, 100% - 32px); margin: 0 auto; }
+  nav { display: flex; align-items: center; gap: 18px; padding: 18px 0; }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); text-decoration: none; }
+  nav .grow { flex: 1; }
+  nav a.link { color: var(--muted); text-decoration: none; font-size: 14px; }
+  nav a.link:hover { color: var(--text); }
+  .logo { width: 28px; height: 28px; border-radius: 50%; background: conic-gradient(var(--accent), #ffd21a, var(--accent-2), #4f8bff, #b45cff, var(--accent)); position: relative; }
+  .logo::after { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: var(--bg); }
+  .hero { text-align: center; padding: 64px 0 40px; }
+  .hero h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 18px; }
+  .hero h1 span { background: linear-gradient(90deg, var(--accent), #ffb36b 40%, var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { color: var(--muted); font-size: clamp(16px, 2.2vw, 20px); max-width: 680px; margin: 0 auto 30px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 24px; border-radius: 999px; font-weight: 650; text-decoration: none; font-size: 16px; }
+  .btn.primary { background: var(--accent); color: #1a0a05; box-shadow: 0 10px 40px rgba(255, 106, 61, 0.35); }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); background: var(--surface); }
+  .note { color: var(--faint); font-size: 13px; margin-top: 12px; }
+  .demo { margin: 48px auto 0; max-width: 960px; border-radius: 20px; padding: 10px; background: linear-gradient(135deg, rgba(255,106,61,.35), rgba(47,214,180,.35)); box-shadow: 0 30px 120px rgba(47, 214, 180, 0.18), 0 20px 80px rgba(255, 106, 61, 0.15); }
+  .demo img { display: block; width: 100%; border-radius: 12px; }
+  section { padding: 72px 0; }
+  h2 { font-size: clamp(26px, 4vw, 38px); letter-spacing: -0.02em; margin: 0 0 12px; }
+  .lead { color: var(--muted); max-width: 720px; margin: 0 0 36px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .card .ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; margin-bottom: 14px; font-size: 18px; background: var(--surface-2); }
+  .show { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; align-items: center; margin-bottom: 72px; }
+  .show.flip { grid-template-columns: 1.4fr 1fr; }
+  .show.flip .txt { order: 2; }
+  .show img { width: 100%; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+  .show h3 { font-size: 24px; margin: 0 0 10px; letter-spacing: -0.01em; }
+  .show p, .show li { color: var(--muted); }
+  .show ul { padding-left: 18px; margin: 10px 0 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .tag { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 12px; font-size: 13px; color: var(--muted); }
+  .steps { counter-reset: s; display: grid; gap: 14px; }
+  .step { display: flex; gap: 16px; align-items: flex-start; }
+  .step::before { counter-increment: s; content: counter(s); flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--surface-2); border: 1px solid var(--line); color: var(--accent); }
+  .step b { display: block; }
+  .step span { color: var(--muted); font-size: 15px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--faint); font-size: 14px; }
+  code { background: var(--surface-2); padding: 1px 6px; border-radius: 6px; font-size: 0.92em; }
+  @media (max-width: 820px) {
+    .show, .show.flip, .two { grid-template-columns: 1fr; }
+    .show.flip .txt { order: 0; }
+    nav a.link { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#"><span class="logo"></span> Lumina</a>
+      <span class="grow"></span>
+      <a class="link" href="#features">Features</a>
+      <a class="link" href="#install">Install</a>
+      <a class="link" href="https://github.com/Frosty9999/Lumina">GitHub</a>
+    </nav>
+
+    <header class="hero">
+      <h1>One app for <span>all your RGB</span></h1>
+      <p>Motherboard, RAM, graphics card, fans, keyboard, mouse, headset and the lights around your room, in one fast, good-looking app that reacts to your music, your screen and your games.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/Frosty9999/Lumina/releases/latest">Download for Windows</a>
+        <a class="btn ghost" href="https://github.com/Frosty9999/Lumina">View on GitHub</a>
+      </div>
+      <div class="note">Free · Windows 10 and 11 · Updates itself</div>
+      <div class="demo"><img src="img/demo.gif" alt="Lumina cycling through effects: aurora, fluid, lava lamp, lightning, comets, fireworks, kaleidoscope and holiday lights"></div>
+    </header>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Everything your lights can do</h2>
+      <p class="lead">Lumina lays your devices out where they really are, then paints effects across all of them at once. A wave really moves across your desk, and a shockwave really travels from the front of your case to the back.</p>
+      <div class="grid">
+        <div class="card"><div class="ic">✦</div><h3>51 effects</h3><p>From calm aurora, candlelight and ocean waves to fireworks, lightning storms, digital rain and a real fluid simulation.</p></div>
+        <div class="card"><div class="ic">♫</div><h3>Feels the music</h3><p>Beats, tempo, build-ups and drops. Listen to just Spotify, not your game. Colors from the album art of what's playing.</p></div>
+        <div class="card"><div class="ic">▣</div><h3>Follows your screen</h3><p>Bias light and ambience from what's on screen, captured on the graphics card. Turn any game's health bar into lighting.</p></div>
+        <div class="card"><div class="ic">◎</div><h3>Made for games</h3><p>Live CS2, Dota 2 and League events, sound direction from surround audio, and Steam game themes from each game's cover art.</p></div>
+        <div class="card"><div class="ic">⚡</div><h3>Automations</h3><p>When something happens, only if something's true, do this. Apps, times, sunset, locking, notifications, drops, temperatures and more.</p></div>
+        <div class="card"><div class="ic">◫</div><h3>Layers and zones</h3><p>Stack effects with blend modes and masks. Give your keyboard and mouse their own lighting. Save it all as profiles.</p></div>
+        <div class="card"><div class="ic">⌁</div><h3>Write your own</h3><p>A built-in GPU shader editor with your music as inputs, plus share codes for swapping scenes with friends.</p></div>
+        <div class="card"><div class="ic">⇄</div><h3>Control it anywhere</h3><p>A phone remote, Claude (AI) as your lighting designer, and a local API for scripts, Stream Deck and Home Assistant.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="show">
+        <div class="txt">
+          <h3>Pick an effect. Make it yours.</h3>
+          <p>Every effect has its own colors, palettes and speed, with smooth transitions when you switch. Star your favorites, or hit <b>Surprise me</b>.</p>
+        </div>
+        <img src="img/lighting.png" alt="Lumina's Lighting page with the Aurora effect">
+      </div>
+      <div class="show flip">
+        <div class="txt">
+          <h3>Automations that read like sentences</h3>
+          <p>“When the music drops, only if Spotify is in front, then strobe pink.” Mix triggers, conditions and actions however you like.</p>
+        </div>
+        <img src="img/automations.png" alt="The Automations editor with several automations">
+      </div>
+      <div class="show">
+        <div class="txt">
+          <h3>Your case, in 3D</h3>
+          <p>Tell Lumina how deep each device sits and 3D effects move through your case: front fans light before the back ones, and fire rises from the bottom.</p>
+        </div>
+        <img src="img/view3d.png" alt="The 3D view of a layout, with LEDs placed front to back">
+      </div>
+      <div class="show flip">
+        <div class="txt">
+          <h3>Write a shader, see it live</h3>
+          <p>Paste or write GPU shaders in the familiar <code>mainImage</code> style, with bass, mids, treble, beats and build-ups as inputs.</p>
+        </div>
+        <img src="img/shader.png" alt="The shader editor running a tunnel shader">
+      </div>
+      <div class="show">
+        <div class="txt">
+          <h3>Share scenes in one line</h3>
+          <p>Turn your lighting into a short code anyone can paste into their Lumina, or browse community scenes right in the app.</p>
+        </div>
+        <img src="img/scenes.png" alt="Featured scenes in the Library">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Works with your gear</h2>
+      <p class="lead">Lumina has OpenRGB built in and runs it quietly in the background, so the hundreds of devices it supports just work. It also talks to:</p>
+      <div class="tags">
+        <span class="tag">Motherboards (ASUS, MSI, ASRock, Gigabyte…)</span><span class="tag">RAM</span><span class="tag">Graphics cards</span>
+        <span class="tag">Keyboards and mice</span><span class="tag">Fans, coolers and strips</span><span class="tag">Windows Dynamic Lighting</span>
+        <span class="tag">Govee</span><span class="tag">WLED</span><span class="tag">Philips Hue</span><span class="tag">Logitech G733</span><span class="tag">Wireless battery levels</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap two">
+      <div>
+        <h2>Install in a minute</h2>
+        <div class="steps">
+          <div class="step"><div><b>Download the installer</b><span>Get <code>Lumina_x.y.z_x64-setup.exe</code> from the <a href="https://github.com/Frosty9999/Lumina/releases/latest">latest release</a>.</span></div></div>
+          <div class="step"><div><b>Run it</b><span>Windows asks for permission, since Lumina installs for all users. If SmartScreen appears, choose More info › Run anyway.</span></div></div>
+          <div class="step"><div><b>Close other RGB apps</b><span>Only one program can drive a device at a time. Lumina warns you about anything still running.</span></div></div>
+          <div class="step"><div><b>Lay out your devices and pick an effect</b><span>A short setup walks you through it. Lumina then starts with Windows and stays in the tray.</span></div></div>
+        </div>
+      </div>
+      <div>
+        <h2>Good to know</h2>
+        <div class="card" style="margin-bottom:14px"><h3>Requirements</h3><p>Windows 10 (2004 or newer) or 11, 64-bit. RAM and some motherboard zones need Administrator mode and the free PawnIO driver; Lumina tells you if it's missing.</p></div>
+        <div class="card" style="margin-bottom:14px"><h3>Private by design</h3><p>No account and no tracking. Everything runs on your PC and home network; Lumina only goes online to check for updates and community scenes.</p></div>
+        <div class="card"><h3>Keeps itself up to date</h3><p>Lumina checks for new versions when it starts and installs them with one click.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      Lumina for Windows · <a href="https://github.com/Frosty9999/Lumina/releases">Releases</a> · <a href="https://github.com/Frosty9999/Lumina">GitHub</a><br>
+      Lumina bundles an unmodified copy of <a href="https://openrgb.org">OpenRGB</a> 1.1 (GPL-2.0-or-later, <a href="https://codeberg.org/OpenRGB/OpenRGB/src/tag/release_1.1">source</a>). Product names belong to their owners.
+    </div>
+  </footer>
+</body>
+</html>

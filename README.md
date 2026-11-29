@@ -129,18 +129,16 @@ Flash or hold a color on top of any effect for:
 - **Welcome animation:** a quick sweep across your setup when Lumina starts, so you can see it has your lights.
 
 <!-- whats-new:start -->
-## What's new in 0.14.0
+## What's new in 0.14.1
 
-**Automations.** Automate › Automations lets you tell Lumina what to do and when: *when* something happens, *only if* some things are true, *then* do these.
-- **Triggers:** an app comes to the front or leaves it, a time of day, sunrise or sunset, Lumina starting, locking or unlocking, going idle or coming back, a notification, a game event, the music dropping, a low mouse or headset battery, or your GPU temperature or CPU/GPU load going above a level.
-- **Conditions:** between times, on certain days, an app is (or isn't) in front, a profile is active, the lights are on or off.
-- **Actions:** switch profile, change effect, set brightness, turn the lights on, off or toggle, flash a color, or apply a preset.
+**A tidier app.** The busiest pages are split up so each one fits on a screen.
+- **Lighting:** smaller effect tiles, with category filters, Favorites and a search box above them.
+- **Library:** Effects, Scenes and Playlists each have their own tab.
+- **Automate:** tabs for Automations, Profiles & apps, Schedule, Alerts & hotkeys, and Idle & away.
+- **Settings:** tabs for Hardware, Integrations, App, and Data & help. Descriptions are shorter, with the details behind a small ⓘ you can hover.
+- **Sidebar:** the L-Wireless and Screens tabs only appear when Lumina finds Lian Li hardware.
 
-Each automation has a Test button, and there are examples to start from. Your app rules, schedules and alerts keep working alongside them.
-
-**Welcome animation.** When Lumina starts and finds your devices, a quick sweep runs across your setup, so you can see it has your lights. Turn it off or replay it under Settings › Startup.
-
-**Share to the gallery.** Library › Scenes has a new **Share to the gallery** button. It opens a ready-to-send suggestion on GitHub with your scene's code, and featured community scenes show up in the Library.
+Each page remembers which tab you were on.
 
 See the [changelog](CHANGELOG.md) for every version.
 <!-- whats-new:end -->

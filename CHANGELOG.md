@@ -2,6 +2,17 @@
 
 Every Lumina release, newest first. Downloads are on the [Releases](https://github.com/Frosty9999/Lumina/releases) page.
 
+## [0.14.1](https://github.com/Frosty9999/Lumina/releases/tag/v0.14.1)
+
+**A tidier app.** The busiest pages are split up so each one fits on a screen.
+- **Lighting:** smaller effect tiles, with category filters, Favorites and a search box above them.
+- **Library:** Effects, Scenes and Playlists each have their own tab.
+- **Automate:** tabs for Automations, Profiles & apps, Schedule, Alerts & hotkeys, and Idle & away.
+- **Settings:** tabs for Hardware, Integrations, App, and Data & help. Descriptions are shorter, with the details behind a small ⓘ you can hover.
+- **Sidebar:** the L-Wireless and Screens tabs only appear when Lumina finds Lian Li hardware.
+
+Each page remembers which tab you were on.
+
 ## [0.14.0](https://github.com/Frosty9999/Lumina/releases/tag/v0.14.0)
 
 **Automations.** Automate › Automations lets you tell Lumina what to do and when: *when* something happens, *only if* some things are true, *then* do these.

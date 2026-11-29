@@ -24,10 +24,11 @@ It runs quietly in the system tray and starts with Windows. It's built to be lig
 
 ### Highlights
 
-- **51 built-in effects**, from calm ambience to music visualizers, plus a **shader editor** for writing your own.
+- **53 built-in effects**, from calm ambience to music visualizers, plus an **Effect Builder** and a **shader editor** for making your own.
 - **Layers and zones:** stack effects with blend modes, give your keyboard and mouse their own lighting, and save it all as profiles.
 - **Reacts to everything:** music (beats, build-ups and drops, per-app audio), the screen (bias light, any game's health bar), games, notifications and system sensors.
-- **Smart and automatic:** an automations editor ("when this happens, only if that's true, do this"), app rules, schedules, sunrise and sunset, idle dimming, lights off when you lock or sleep, and Steam game themes.
+- **Smart and automatic:** an automations editor ("when this happens, only if that's true, do this"), app rules, schedules, sunrise and sunset, idle dimming, lights off when you lock or sleep, Steam game themes, game key highlights and an on-air light for calls.
+- **Comfortable for everyone:** a photosensitive-safe mode with no fast flashing, and colorblind-safe palettes.
 - **Control it from anywhere:** a phone remote, Claude (AI), or your own scripts through the Lumina API.
 - **Works with your other gear:** OpenRGB-supported hardware (bundled, nothing extra to run), Windows Dynamic Lighting, Govee, WLED and Philips Hue.
 
@@ -62,11 +63,12 @@ It runs quietly in the system tray and starts with Windows. It's built to be lig
 - **3D layouts:** give each device a depth (front to back of your case or room) and see the whole setup in a live **3D view** you can turn around.
 - Several layouts per profile, with auto-arrange.
 
-### Effects (51)
+### Effects (53)
 - **Static:** Solid, Paint (color individual LEDs and keys), Gradient Drift
+- **Your own:** Effect Builder (pick a pattern, how it moves, three colors and what it reacts to, then save it under **Mine**)
 - **Motion:** Rainbow Wave, Vortex, Color Cycle, Breathe, Scanner, Comet Chase, Digital Rain, Kaleidoscope, Glitch, Heartbeat, Hazard Lights, Fan Clock, Fluid (a real smoke and ink simulation), Shader
 - **Nature:** Plasma, Aurora, Firewall, Rainfall, Starfield, Lightning Storm, Lava Lamp, Fireflies, Ocean Waves, Candlelight, Snowfall, Living Sky (follows the real time of day)
-- **Reactive:** Spectrum, Bass Pulse, Beat Pulse, Beat Steps, Beat Bounce, VU Meters, Waveform, Build & Drop, Sound Direction, Screen Ambience, Bias Light, Screen Watch, System Meter, Now Playing, Game Health, Keystroke Ripple
+- **Reactive:** Spectrum, Bass Pulse, Beat Pulse, Beat Steps, Beat Bounce, VU Meters, Waveform, Build & Drop, Sound Direction, Screen Ambience, Bias Light, Screen Watch, System Meter, Now Playing, Game Health, Keystroke Ripple, Typing Heatmap
 - **3D:** Depth Wave, Case Fire, 3D Shockwave, Rainbow Orbit
 - **Seasonal:** Fireworks, Holiday Lights
 
@@ -94,6 +96,7 @@ Write your own effect as a GPU shader, in the `mainImage` style used on popular 
 - Live game data from **Counter-Strike 2**, **Dota 2** and **League of Legends**: health, deaths, bomb, flashbangs.
 - **OBS** recording and streaming indicators.
 - **Game themes:** while a Steam game is in front, your lighting takes on the colors of its cover art.
+- **Game key highlights:** while a game is in front, its keys light up in their own colors and the rest of the keyboard dims, with Shooter, MOBA, MMO and Racing presets to start from.
 
 ### Automation
 - **Automations editor:** *when* something happens, *only if* some things are true, *then* do these. Triggers include apps opening or closing, a time, sunrise or sunset, Lumina starting, locking and unlocking, going idle, notifications, game events, the music dropping, low wireless batteries, and GPU temperature or CPU/GPU load. Conditions cover times, days, the app in front, the active profile and whether the lights are on. Actions switch profiles, change effects, set brightness, turn the lights on or off, flash a color or apply a preset.
@@ -104,6 +107,7 @@ Write your own effect as a GPU shader, in the `mainImage` style used on popular 
 
 ### Alerts
 Flash or hold a color on top of any effect for:
+- **On air:** while any app is using your mic or camera (a call, a stream), with apps you choose ignored. Lumina only reads which apps Windows says are using them.
 - **Notifications** from any app (only the app's name is read, never the message)
 - **Game events**
 - **OBS** recording and streaming
@@ -126,19 +130,26 @@ Flash or hold a color on top of any effect for:
 - **Conflict warnings** for other lighting software that can fight Lumina for a device, such as SignalRGB, Razer Synapse's Chroma Connect, iCUE, Armoury Crate and Windows Dynamic Lighting.
 - Lumina **takes control back** if another app grabs a device at startup, after you unlock, or after sleep, and **restarts OpenRGB** if it stops.
 - **Built-in updater:** Lumina checks for updates and installs them with one click.
+- **Lights on/off switch** at the top of the Lighting page, and a **tray menu** for lights, brightness, profiles and favorite effects without opening the window.
+- **Photosensitive-safe mode:** nothing flashes or strobes, anywhere. Plus colorblind-safe palettes (Okabe-Ito, Viridis, Cividis, Blue–orange).
 - **Welcome animation:** a quick sweep across your setup when Lumina starts, so you can see it has your lights.
 
 <!-- whats-new:start -->
-## What's new in 0.14.1
+## What's new in 0.15.0
 
-**A tidier app.** The busiest pages are split up so each one fits on a screen.
-- **Lighting:** smaller effect tiles, with category filters, Favorites and a search box above them.
-- **Library:** Effects, Scenes and Playlists each have their own tab.
-- **Automate:** tabs for Automations, Profiles & apps, Schedule, Alerts & hotkeys, and Idle & away.
-- **Settings:** tabs for Hardware, Integrations, App, and Data & help. Descriptions are shorter, with the details behind a small ⓘ you can hover.
-- **Sidebar:** the L-Wireless and Screens tabs only appear when Lumina finds Lian Li hardware.
+**Lights on/off switch.** The top of the Lighting page has a clear switch that turns every light off, including zones and alerts, and back on. Your effects stay as they were.
 
-Each page remembers which tab you were on.
+**On-air light.** Automate › Alerts & hotkeys › **On-air light** turns your lights red (or any color, on any devices) while your mic or camera is in use, in any app: Discord, Teams, OBS and so on. Apps that always keep the mic open can be ignored. Lumina only reads which apps Windows says are using them; it never listens or looks.
+
+**Tray menu.** Right-click the tray icon to turn the lights on or off, change brightness, switch profile or pick one of your favorite effects, without opening Lumina.
+
+**Game key highlights.** Automate › Profiles & apps: while a game is in front, its keys light up in their colors and the rest of the keyboard dims. Start from Shooter, MOBA, MMO or Racing presets and change the keys and colors.
+
+**Typing Heatmap.** A new effect where the keys you press warm up and slowly cool down. The heat is kept only while the effect runs; nothing is counted or saved.
+
+**Effect Builder.** Make your own effect: pick a pattern (gradient, rainbow, stripes, sparkles, clouds), how it moves (scroll, spin, ripple, bounce, pulse, twinkle) and what it reacts to (beats, bass, volume, CPU load or GPU temperature). Save it, and it appears under the new **Mine** filter on the Lighting page.
+
+**Photosensitive-safe mode.** Settings › App › Comfort: nothing flashes or strobes, anywhere. Also new: colorblind-safe palettes (Okabe-Ito, Viridis, Cividis and Blue–orange) in every effect that has a palette.
 
 See the [changelog](CHANGELOG.md) for every version.
 <!-- whats-new:end -->

@@ -2,6 +2,22 @@
 
 Every Lumina release, newest first. Downloads are on the [Releases](https://github.com/Frosty9999/Lumina/releases) page.
 
+## [0.15.0](https://github.com/Frosty9999/Lumina/releases/tag/v0.15.0)
+
+**Lights on/off switch.** The top of the Lighting page has a clear switch that turns every light off, including zones and alerts, and back on. Your effects stay as they were.
+
+**On-air light.** Automate › Alerts & hotkeys › **On-air light** turns your lights red (or any color, on any devices) while your mic or camera is in use, in any app: Discord, Teams, OBS and so on. Apps that always keep the mic open can be ignored. Lumina only reads which apps Windows says are using them; it never listens or looks.
+
+**Tray menu.** Right-click the tray icon to turn the lights on or off, change brightness, switch profile or pick one of your favorite effects, without opening Lumina.
+
+**Game key highlights.** Automate › Profiles & apps: while a game is in front, its keys light up in their colors and the rest of the keyboard dims. Start from Shooter, MOBA, MMO or Racing presets and change the keys and colors.
+
+**Typing Heatmap.** A new effect where the keys you press warm up and slowly cool down. The heat is kept only while the effect runs; nothing is counted or saved.
+
+**Effect Builder.** Make your own effect: pick a pattern (gradient, rainbow, stripes, sparkles, clouds), how it moves (scroll, spin, ripple, bounce, pulse, twinkle) and what it reacts to (beats, bass, volume, CPU load or GPU temperature). Save it, and it appears under the new **Mine** filter on the Lighting page.
+
+**Photosensitive-safe mode.** Settings › App › Comfort: nothing flashes or strobes, anywhere. Also new: colorblind-safe palettes (Okabe-Ito, Viridis, Cividis and Blue–orange) in every effect that has a palette.
+
 ## [0.14.1](https://github.com/Frosty9999/Lumina/releases/tag/v0.14.1)
 
 **A tidier app.** The busiest pages are split up so each one fits on a screen.

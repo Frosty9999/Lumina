@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lumina — one app for all your RGB</title>
-<meta name="description" content="Lumina runs all your RGB lighting from one Windows app: 51 effects, music, screen and game-reactive lighting, layers and zones, automations, OpenRGB built in, plus Govee, WLED and Philips Hue.">
+<meta name="description" content="Lumina runs all your RGB lighting from one Windows app: 53 effects, music, screen and game-reactive lighting, layers and zones, automations, OpenRGB built in, plus Govee, WLED and Philips Hue.">
 <meta property="og:title" content="Lumina — one app for all your RGB">
 <meta property="og:description" content="Motherboard, RAM, GPU, fans, keyboard, mouse and room lights, all in one app. Free for Windows.">
 <meta property="og:image" content="img/lighting.png">
@@ -95,7 +95,7 @@
         <a class="btn primary" href="https://github.com/Frosty9999/Lumina/releases/latest">Download for Windows</a>
         <a class="btn ghost" href="https://github.com/Frosty9999/Lumina">View on GitHub</a>
       </div>
-      <div class="note">Version <!-- version -->0.14.1<!-- /version --> · Free · Windows 10 and 11 · Updates itself</div>
+      <div class="note">Version <!-- version -->0.15.0<!-- /version --> · Free · Windows 10 and 11 · Updates itself</div>
       <div class="demo"><img src="img/demo.gif" alt="Lumina cycling through effects: aurora, fluid, lava lamp, lightning, comets, fireworks, kaleidoscope and holiday lights"></div>
     </header>
   </div>
@@ -105,14 +105,15 @@
       <h2>Everything your lights can do</h2>
       <p class="lead">Lumina lays your devices out where they really are, then paints effects across all of them at once. A wave really moves across your desk, and a shockwave really travels from the front of your case to the back.</p>
       <div class="grid">
-        <div class="card"><div class="ic">✦</div><h3>51 effects</h3><p>From calm aurora, candlelight and ocean waves to fireworks, lightning storms, digital rain and a real fluid simulation.</p></div>
+        <div class="card"><div class="ic">✦</div><h3>53 effects</h3><p>From calm aurora, candlelight and ocean waves to fireworks, lightning storms and a real fluid simulation. Or build your own.</p></div>
         <div class="card"><div class="ic">♫</div><h3>Feels the music</h3><p>Beats, tempo, build-ups and drops. Listen to just Spotify, not your game. Colors from the album art of what's playing.</p></div>
         <div class="card"><div class="ic">▣</div><h3>Follows your screen</h3><p>Bias light and ambience from what's on screen, captured on the graphics card. Turn any game's health bar into lighting.</p></div>
-        <div class="card"><div class="ic">◎</div><h3>Made for games</h3><p>Live CS2, Dota 2 and League events, sound direction from surround audio, and Steam game themes from each game's cover art.</p></div>
-        <div class="card"><div class="ic">⚡</div><h3>Automations</h3><p>When something happens, only if something's true, do this. Apps, times, sunset, locking, notifications, drops, temperatures and more.</p></div>
+        <div class="card"><div class="ic">◎</div><h3>Made for games</h3><p>Live CS2, Dota 2 and League events, sound direction from surround audio, game key highlights, and Steam game themes from cover art.</p></div>
+        <div class="card"><div class="ic">⚡</div><h3>Automations</h3><p>When something happens, only if something's true, do this. Apps, times, sunset, locking, drops, temperatures, and an on-air light for calls.</p></div>
         <div class="card"><div class="ic">◫</div><h3>Layers and zones</h3><p>Stack effects with blend modes and masks. Give your keyboard and mouse their own lighting. Save it all as profiles.</p></div>
         <div class="card"><div class="ic">⌁</div><h3>Write your own</h3><p>A built-in GPU shader editor with your music as inputs, plus share codes for swapping scenes with friends.</p></div>
-        <div class="card"><div class="ic">⇄</div><h3>Control it anywhere</h3><p>A phone remote, Claude (AI) as your lighting designer, and a local API for scripts, Stream Deck and Home Assistant.</p></div>
+        <div class="card"><div class="ic">⇄</div><h3>Control it anywhere</h3><p>A tray menu, a phone remote, Claude (AI) as your lighting designer, and a local API for scripts, Stream Deck and Home Assistant.</p></div>
+        <div class="card"><div class="ic">◐</div><h3>Comfortable for everyone</h3><p>A photosensitive-safe mode that stops all fast flashing, and colorblind-safe palettes in every effect.</p></div>
       </div>
     </div>
   </section>
@@ -171,18 +172,16 @@
 
   <section id="whats-new">
     <div class="wrap">
-      <h2>What's new in <!-- version -->0.14.1<!-- /version --></h2>
+      <h2>What's new in <!-- version -->0.15.0<!-- /version --></h2>
       <div class="card notes">
 <!-- whats-new:start -->
-        <p><b>A tidier app.</b> The busiest pages are split up so each one fits on a screen.</p>
-        <ul>
-        <li><b>Lighting:</b> smaller effect tiles, with category filters, Favorites and a search box above them.</li>
-        <li><b>Library:</b> Effects, Scenes and Playlists each have their own tab.</li>
-        <li><b>Automate:</b> tabs for Automations, Profiles &amp; apps, Schedule, Alerts &amp; hotkeys, and Idle &amp; away.</li>
-        <li><b>Settings:</b> tabs for Hardware, Integrations, App, and Data &amp; help. Descriptions are shorter, with the details behind a small ⓘ you can hover.</li>
-        <li><b>Sidebar:</b> the L-Wireless and Screens tabs only appear when Lumina finds Lian Li hardware.</li>
-        </ul>
-        <p>Each page remembers which tab you were on.</p>
+        <p><b>Lights on/off switch.</b> The top of the Lighting page has a clear switch that turns every light off, including zones and alerts, and back on. Your effects stay as they were.</p>
+        <p><b>On-air light.</b> Automate › Alerts &amp; hotkeys › <b>On-air light</b> turns your lights red (or any color, on any devices) while your mic or camera is in use, in any app: Discord, Teams, OBS and so on. Apps that always keep the mic open can be ignored. Lumina only reads which apps Windows says are using them; it never listens or looks.</p>
+        <p><b>Tray menu.</b> Right-click the tray icon to turn the lights on or off, change brightness, switch profile or pick one of your favorite effects, without opening Lumina.</p>
+        <p><b>Game key highlights.</b> Automate › Profiles &amp; apps: while a game is in front, its keys light up in their colors and the rest of the keyboard dims. Start from Shooter, MOBA, MMO or Racing presets and change the keys and colors.</p>
+        <p><b>Typing Heatmap.</b> A new effect where the keys you press warm up and slowly cool down. The heat is kept only while the effect runs; nothing is counted or saved.</p>
+        <p><b>Effect Builder.</b> Make your own effect: pick a pattern (gradient, rainbow, stripes, sparkles, clouds), how it moves (scroll, spin, ripple, bounce, pulse, twinkle) and what it reacts to (beats, bass, volume, CPU load or GPU temperature). Save it, and it appears under the new <b>Mine</b> filter on the Lighting page.</p>
+        <p><b>Photosensitive-safe mode.</b> Settings › App › Comfort: nothing flashes or strobes, anywhere. Also new: colorblind-safe palettes (Okabe-Ito, Viridis, Cividis and Blue–orange) in every effect that has a palette.</p>
 <!-- whats-new:end -->
       </div>
       <p class="more"><a href="https://github.com/Frosty9999/Lumina/blob/main/CHANGELOG.md">Every version's changes</a> · <a href="https://github.com/Frosty9999/Lumina/releases">All releases</a></p>

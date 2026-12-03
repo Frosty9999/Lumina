@@ -2,6 +2,14 @@
 
 Every Lumina release, newest first. Downloads are on the [Releases](https://github.com/Frosty9999/Lumina/releases) page.
 
+## [0.16.0](https://github.com/Frosty9999/Lumina/releases/tag/v0.16.0)
+
+**Languages.** Lumina now speaks Spanish, French, German and Brazilian Portuguese as well as English. It follows your Windows language by default; change it under Settings › App › Language. The tray menu follows too. Your own names (profiles, zones, layouts, devices) stay as you typed them.
+
+**Fix: the motherboard sometimes ignored its zone and calibration.** OpenRGB numbers devices in the order it finds them, and Lumina used that number in each device's ID. When your RAM was detected a moment later than usual, the motherboard's number changed, so its zone, layout spot and color calibration no longer applied to it. Devices are now identified by name, and your saved settings move over automatically.
+
+If your fans or strips still show the wrong color (for example purple showing as blue), open **Devices**, click **Calibrate** on the motherboard, show **Red**, and pick the **color order** that makes it red. It now stays set.
+
 ## [0.15.0](https://github.com/Frosty9999/Lumina/releases/tag/v0.15.0)
 
 **Lights on/off switch.** The top of the Lighting page has a clear switch that turns every light off, including zones and alerts, and back on. Your effects stay as they were.

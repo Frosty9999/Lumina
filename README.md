@@ -28,6 +28,7 @@ It runs quietly in the system tray and starts with Windows. It's built to be lig
 - **Layers and zones:** stack effects with blend modes, give your keyboard and mouse their own lighting, and save it all as profiles.
 - **Reacts to everything:** music (beats, build-ups and drops, per-app audio), the screen (bias light, any game's health bar), games, notifications and system sensors.
 - **Smart and automatic:** an automations editor ("when this happens, only if that's true, do this"), app rules, schedules, sunrise and sunset, idle dimming, lights off when you lock or sleep, Steam game themes, game key highlights and an on-air light for calls.
+- **In your language:** English, Spanish, French, German and Brazilian Portuguese, following your Windows language by default.
 - **Comfortable for everyone:** a photosensitive-safe mode with no fast flashing, and colorblind-safe palettes.
 - **Control it from anywhere:** a phone remote, Claude (AI), or your own scripts through the Lumina API.
 - **Works with your other gear:** OpenRGB-supported hardware (bundled, nothing extra to run), Windows Dynamic Lighting, Govee, WLED and Philips Hue.
@@ -130,26 +131,19 @@ Flash or hold a color on top of any effect for:
 - **Conflict warnings** for other lighting software that can fight Lumina for a device, such as SignalRGB, Razer Synapse's Chroma Connect, iCUE, Armoury Crate and Windows Dynamic Lighting.
 - Lumina **takes control back** if another app grabs a device at startup, after you unlock, or after sleep, and **restarts OpenRGB** if it stops.
 - **Built-in updater:** Lumina checks for updates and installs them with one click.
+- **Languages:** English, Español, Français, Deutsch and Português (Brasil). Lumina follows your Windows language, or pick one under Settings › App › Language. Your own names for profiles, zones and devices stay as you typed them.
 - **Lights on/off switch** at the top of the Lighting page, and a **tray menu** for lights, brightness, profiles and favorite effects without opening the window.
 - **Photosensitive-safe mode:** nothing flashes or strobes, anywhere. Plus colorblind-safe palettes (Okabe-Ito, Viridis, Cividis, Blue–orange).
 - **Welcome animation:** a quick sweep across your setup when Lumina starts, so you can see it has your lights.
 
 <!-- whats-new:start -->
-## What's new in 0.15.0
+## What's new in 0.16.0
 
-**Lights on/off switch.** The top of the Lighting page has a clear switch that turns every light off, including zones and alerts, and back on. Your effects stay as they were.
+**Languages.** Lumina now speaks Spanish, French, German and Brazilian Portuguese as well as English. It follows your Windows language by default; change it under Settings › App › Language. The tray menu follows too. Your own names (profiles, zones, layouts, devices) stay as you typed them.
 
-**On-air light.** Automate › Alerts & hotkeys › **On-air light** turns your lights red (or any color, on any devices) while your mic or camera is in use, in any app: Discord, Teams, OBS and so on. Apps that always keep the mic open can be ignored. Lumina only reads which apps Windows says are using them; it never listens or looks.
+**Fix: the motherboard sometimes ignored its zone and calibration.** OpenRGB numbers devices in the order it finds them, and Lumina used that number in each device's ID. When your RAM was detected a moment later than usual, the motherboard's number changed, so its zone, layout spot and color calibration no longer applied to it. Devices are now identified by name, and your saved settings move over automatically.
 
-**Tray menu.** Right-click the tray icon to turn the lights on or off, change brightness, switch profile or pick one of your favorite effects, without opening Lumina.
-
-**Game key highlights.** Automate › Profiles & apps: while a game is in front, its keys light up in their colors and the rest of the keyboard dims. Start from Shooter, MOBA, MMO or Racing presets and change the keys and colors.
-
-**Typing Heatmap.** A new effect where the keys you press warm up and slowly cool down. The heat is kept only while the effect runs; nothing is counted or saved.
-
-**Effect Builder.** Make your own effect: pick a pattern (gradient, rainbow, stripes, sparkles, clouds), how it moves (scroll, spin, ripple, bounce, pulse, twinkle) and what it reacts to (beats, bass, volume, CPU load or GPU temperature). Save it, and it appears under the new **Mine** filter on the Lighting page.
-
-**Photosensitive-safe mode.** Settings › App › Comfort: nothing flashes or strobes, anywhere. Also new: colorblind-safe palettes (Okabe-Ito, Viridis, Cividis and Blue–orange) in every effect that has a palette.
+If your fans or strips still show the wrong color (for example purple showing as blue), open **Devices**, click **Calibrate** on the motherboard, show **Red**, and pick the **color order** that makes it red. It now stays set.
 
 See the [changelog](CHANGELOG.md) for every version.
 <!-- whats-new:end -->

@@ -95,7 +95,7 @@
         <a class="btn primary" href="https://github.com/Frosty9999/Lumina/releases/latest">Download for Windows</a>
         <a class="btn ghost" href="https://github.com/Frosty9999/Lumina">View on GitHub</a>
       </div>
-      <div class="note">Version <!-- version -->0.15.0<!-- /version --> · Free · Windows 10 and 11 · Updates itself</div>
+      <div class="note">Version <!-- version -->0.16.0<!-- /version --> · Free · Windows 10 and 11 · Updates itself</div>
       <div class="demo"><img src="img/demo.gif" alt="Lumina cycling through effects: aurora, fluid, lava lamp, lightning, comets, fireworks, kaleidoscope and holiday lights"></div>
     </header>
   </div>
@@ -113,7 +113,7 @@
         <div class="card"><div class="ic">◫</div><h3>Layers and zones</h3><p>Stack effects with blend modes and masks. Give your keyboard and mouse their own lighting. Save it all as profiles.</p></div>
         <div class="card"><div class="ic">⌁</div><h3>Write your own</h3><p>A built-in GPU shader editor with your music as inputs, plus share codes for swapping scenes with friends.</p></div>
         <div class="card"><div class="ic">⇄</div><h3>Control it anywhere</h3><p>A tray menu, a phone remote, Claude (AI) as your lighting designer, and a local API for scripts, Stream Deck and Home Assistant.</p></div>
-        <div class="card"><div class="ic">◐</div><h3>Comfortable for everyone</h3><p>A photosensitive-safe mode that stops all fast flashing, and colorblind-safe palettes in every effect.</p></div>
+        <div class="card"><div class="ic">◐</div><h3>Made for everyone</h3><p>English, Spanish, French, German and Portuguese, a photosensitive-safe mode with no fast flashing, and colorblind-safe palettes.</p></div>
       </div>
     </div>
   </section>
@@ -172,16 +172,12 @@
 
   <section id="whats-new">
     <div class="wrap">
-      <h2>What's new in <!-- version -->0.15.0<!-- /version --></h2>
+      <h2>What's new in <!-- version -->0.16.0<!-- /version --></h2>
       <div class="card notes">
 <!-- whats-new:start -->
-        <p><b>Lights on/off switch.</b> The top of the Lighting page has a clear switch that turns every light off, including zones and alerts, and back on. Your effects stay as they were.</p>
-        <p><b>On-air light.</b> Automate › Alerts &amp; hotkeys › <b>On-air light</b> turns your lights red (or any color, on any devices) while your mic or camera is in use, in any app: Discord, Teams, OBS and so on. Apps that always keep the mic open can be ignored. Lumina only reads which apps Windows says are using them; it never listens or looks.</p>
-        <p><b>Tray menu.</b> Right-click the tray icon to turn the lights on or off, change brightness, switch profile or pick one of your favorite effects, without opening Lumina.</p>
-        <p><b>Game key highlights.</b> Automate › Profiles &amp; apps: while a game is in front, its keys light up in their colors and the rest of the keyboard dims. Start from Shooter, MOBA, MMO or Racing presets and change the keys and colors.</p>
-        <p><b>Typing Heatmap.</b> A new effect where the keys you press warm up and slowly cool down. The heat is kept only while the effect runs; nothing is counted or saved.</p>
-        <p><b>Effect Builder.</b> Make your own effect: pick a pattern (gradient, rainbow, stripes, sparkles, clouds), how it moves (scroll, spin, ripple, bounce, pulse, twinkle) and what it reacts to (beats, bass, volume, CPU load or GPU temperature). Save it, and it appears under the new <b>Mine</b> filter on the Lighting page.</p>
-        <p><b>Photosensitive-safe mode.</b> Settings › App › Comfort: nothing flashes or strobes, anywhere. Also new: colorblind-safe palettes (Okabe-Ito, Viridis, Cividis and Blue–orange) in every effect that has a palette.</p>
+        <p><b>Languages.</b> Lumina now speaks Spanish, French, German and Brazilian Portuguese as well as English. It follows your Windows language by default; change it under Settings › App › Language. The tray menu follows too. Your own names (profiles, zones, layouts, devices) stay as you typed them.</p>
+        <p><b>Fix: the motherboard sometimes ignored its zone and calibration.</b> OpenRGB numbers devices in the order it finds them, and Lumina used that number in each device&#39;s ID. When your RAM was detected a moment later than usual, the motherboard&#39;s number changed, so its zone, layout spot and color calibration no longer applied to it. Devices are now identified by name, and your saved settings move over automatically.</p>
+        <p>If your fans or strips still show the wrong color (for example purple showing as blue), open <b>Devices</b>, click <b>Calibrate</b> on the motherboard, show <b>Red</b>, and pick the <b>color order</b> that makes it red. It now stays set.</p>
 <!-- whats-new:end -->
       </div>
       <p class="more"><a href="https://github.com/Frosty9999/Lumina/blob/main/CHANGELOG.md">Every version's changes</a> · <a href="https://github.com/Frosty9999/Lumina/releases">All releases</a></p>

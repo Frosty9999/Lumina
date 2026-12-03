@@ -169,17 +169,6 @@ See the [changelog](CHANGELOG.md) for every version.
    - If Windows SmartScreen says it "protected your PC", click **More info**, then **Run anyway**.
 4. Lumina opens and walks you through a short setup: your devices, their names, your layout, and starting with Windows.
 
-### Install with winget
-<!-- winget-note:start -->
-*Lumina's winget listing is new and waiting for Microsoft's approval. Until then, use the installer above.*
-
-<!-- winget-note:end -->
-Open Terminal or PowerShell and run:
-
-```powershell
-winget install Frosty9999.Lumina
-```
-
 ### First steps
 1. **Close other RGB software** (SignalRGB, iCUE, Armoury Crate, Polychrome and so on). Only one program can drive a device at a time. Lumina's **Devices** page warns you about anything that's still running or set to start with Windows.
    - **Razer Synapse** can stay installed for your mouse and keyboard settings. If it takes over other brands' lighting, turn that brand off under **Chroma Connect** in Synapse.
@@ -188,7 +177,7 @@ winget install Frosty9999.Lumina
 4. On **Lighting**, pick an effect, and you're done.
 
 ### Updating
-Lumina checks for new versions when it starts and asks before installing. You can also check any time from **Settings**. If you installed with winget, `winget upgrade Frosty9999.Lumina` works too.
+Lumina checks for new versions when it starts and asks before installing. You can also check any time from **Settings**.
 
 ### Uninstalling
 Use **Windows Settings › Apps › Installed apps › Lumina › Uninstall**. This also removes Lumina's background OpenRGB task.

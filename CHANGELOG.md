@@ -2,6 +2,18 @@
 
 Every Lumina release, newest first. Downloads are on the [Releases](https://github.com/Frosty9999/Lumina/releases) page.
 
+## [0.16.1](https://github.com/Frosty9999/Lumina/releases/tag/v0.16.1)
+
+**Fix: lights stuck after OpenRGB froze.** If the built-in OpenRGB stopped responding, Lumina kept waiting on it, and your motherboard and RAM stayed dark until you restarted Lumina. Lumina now notices a frozen OpenRGB and restarts it by itself.
+
+**Fix: devices missing after OpenRGB restarted.** Sometimes OpenRGB got stuck while looking for devices, so only some of them showed up (for example the RAM but not the motherboard). Lumina now remembers which devices OpenRGB found last time. If any are missing, it restarts OpenRGB once to look again.
+
+**Fix: keyboard picked up by two programs at once.** Lumina used to stop waiting for OpenRGB too early. A keyboard that OpenRGB found a few seconds later was handed to Windows Dynamic Lighting while OpenRGB was also opening it, which could freeze both. Lumina now waits for every device OpenRGB had last time, and keeps Dynamic Lighting off devices that OpenRGB controls.
+
+**Devices that OpenRGB finds late are picked up by themselves.** If OpenRGB finds a device after Lumina's scan, because it was slow to answer or you plugged it in, Lumina now rescans on its own. You no longer have to press Rescan.
+
+**Fix: OpenRGB's old log files piling up.** OpenRGB's older logs were locked so that nothing could read or delete them. They're repaired now, and OpenRGB clears out old logs as it should.
+
 ## [0.16.0](https://github.com/Frosty9999/Lumina/releases/tag/v0.16.0)
 
 **Languages.** Lumina now speaks Spanish, French, German and Brazilian Portuguese as well as English. It follows your Windows language by default; change it under Settings › App › Language. The tray menu follows too. Your own names (profiles, zones, layouts, devices) stay as you typed them.

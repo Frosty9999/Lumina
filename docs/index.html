@@ -95,7 +95,7 @@
         <a class="btn primary" href="https://github.com/Frosty9999/Lumina/releases/latest">Download for Windows</a>
         <a class="btn ghost" href="https://github.com/Frosty9999/Lumina">View on GitHub</a>
       </div>
-      <div class="note">Version <!-- version -->0.16.1<!-- /version --> · Free · Windows 10 and 11 · Updates itself</div>
+      <div class="note">Version <!-- version -->0.16.2<!-- /version --> · Free · Windows 10 and 11 · Updates itself</div>
       <div class="demo"><img src="img/demo.gif" alt="Lumina cycling through effects: aurora, fluid, lava lamp, lightning, comets, fireworks, kaleidoscope and holiday lights"></div>
     </header>
   </div>
@@ -172,14 +172,14 @@
 
   <section id="whats-new">
     <div class="wrap">
-      <h2>What's new in <!-- version -->0.16.1<!-- /version --></h2>
+      <h2>What's new in <!-- version -->0.16.2<!-- /version --></h2>
       <div class="card notes">
 <!-- whats-new:start -->
-        <p><b>Fix: lights stuck after OpenRGB froze.</b> If the built-in OpenRGB stopped responding, Lumina kept waiting on it, and your motherboard and RAM stayed dark until you restarted Lumina. Lumina now notices a frozen OpenRGB and restarts it by itself.</p>
-        <p><b>Fix: devices missing after OpenRGB restarted.</b> Sometimes OpenRGB got stuck while looking for devices, so only some of them showed up (for example the RAM but not the motherboard). Lumina now remembers which devices OpenRGB found last time. If any are missing, it restarts OpenRGB once to look again.</p>
-        <p><b>Fix: keyboard picked up by two programs at once.</b> Lumina used to stop waiting for OpenRGB too early. A keyboard that OpenRGB found a few seconds later was handed to Windows Dynamic Lighting while OpenRGB was also opening it, which could freeze both. Lumina now waits for every device OpenRGB had last time, and keeps Dynamic Lighting off devices that OpenRGB controls.</p>
-        <p><b>Devices that OpenRGB finds late are picked up by themselves.</b> If OpenRGB finds a device after Lumina&#39;s scan, because it was slow to answer or you plugged it in, Lumina now rescans on its own. You no longer have to press Rescan.</p>
-        <p><b>Fix: OpenRGB&#39;s old log files piling up.</b> OpenRGB&#39;s older logs were locked so that nothing could read or delete them. They&#39;re repaired now, and OpenRGB clears out old logs as it should.</p>
+        <p><b>Fix: Govee lights not found while a VPN is on.</b> With a VPN connected, Windows could send Lumina&#39;s search for Govee lights into the VPN instead of your home network, so no light ever answered. Lumina now searches through each of your real network adapters. The searches for WLED strips and Philips Hue bridges work the same way now.</p>
+        <p><b>Govee lights come back by themselves.</b> Lumina used to look for Govee lights once when it started and then gave up. It now remembers your lights and keeps trying until they answer, so they return after a restart, sleep, a lock or a Wi-Fi hiccup without pressing Rescan.</p>
+        <p><b>Fix: Govee lights staying on when you lock or shut down.</b> With a moving effect, the &quot;off&quot; message could be skipped, and a message lost over Wi-Fi was never sent again. Lumina now asks each light whether it really turned on or off, and repeats the message until it did.</p>
+        <p><b>Fix: wrong color after a Govee light turns on.</b> A light that is just switching on can ignore its first color. Lumina now sends it again.</p>
+        <p><b>Govee lights you&#39;ve switched off in Lumina are left alone.</b> Locking the PC used to turn those off too, and nothing turned them back on.</p>
 <!-- whats-new:end -->
       </div>
       <p class="more"><a href="https://github.com/Frosty9999/Lumina/blob/main/CHANGELOG.md">Every version's changes</a> · <a href="https://github.com/Frosty9999/Lumina/releases">All releases</a></p>

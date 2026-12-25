@@ -2,6 +2,18 @@
 
 Every Lumina release, newest first. Downloads are on the [Releases](https://github.com/Frosty9999/Lumina/releases) page.
 
+## [0.16.2](https://github.com/Frosty9999/Lumina/releases/tag/v0.16.2)
+
+**Fix: Govee lights not found while a VPN is on.** With a VPN connected, Windows could send Lumina's search for Govee lights into the VPN instead of your home network, so no light ever answered. Lumina now searches through each of your real network adapters. The searches for WLED strips and Philips Hue bridges work the same way now.
+
+**Govee lights come back by themselves.** Lumina used to look for Govee lights once when it started and then gave up. It now remembers your lights and keeps trying until they answer, so they return after a restart, sleep, a lock or a Wi-Fi hiccup without pressing Rescan.
+
+**Fix: Govee lights staying on when you lock or shut down.** With a moving effect, the "off" message could be skipped, and a message lost over Wi-Fi was never sent again. Lumina now asks each light whether it really turned on or off, and repeats the message until it did.
+
+**Fix: wrong color after a Govee light turns on.** A light that is just switching on can ignore its first color. Lumina now sends it again.
+
+**Govee lights you've switched off in Lumina are left alone.** Locking the PC used to turn those off too, and nothing turned them back on.
+
 ## [0.16.1](https://github.com/Frosty9999/Lumina/releases/tag/v0.16.1)
 
 **Fix: lights stuck after OpenRGB froze.** If the built-in OpenRGB stopped responding, Lumina kept waiting on it, and your motherboard and RAM stayed dark until you restarted Lumina. Lumina now notices a frozen OpenRGB and restarts it by itself.

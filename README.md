@@ -137,17 +137,17 @@ Flash or hold a color on top of any effect for:
 - **Welcome animation:** a quick sweep across your setup when Lumina starts, so you can see it has your lights.
 
 <!-- whats-new:start -->
-## What's new in 0.16.1
+## What's new in 0.16.2
 
-**Fix: lights stuck after OpenRGB froze.** If the built-in OpenRGB stopped responding, Lumina kept waiting on it, and your motherboard and RAM stayed dark until you restarted Lumina. Lumina now notices a frozen OpenRGB and restarts it by itself.
+**Fix: Govee lights not found while a VPN is on.** With a VPN connected, Windows could send Lumina's search for Govee lights into the VPN instead of your home network, so no light ever answered. Lumina now searches through each of your real network adapters. The searches for WLED strips and Philips Hue bridges work the same way now.
 
-**Fix: devices missing after OpenRGB restarted.** Sometimes OpenRGB got stuck while looking for devices, so only some of them showed up (for example the RAM but not the motherboard). Lumina now remembers which devices OpenRGB found last time. If any are missing, it restarts OpenRGB once to look again.
+**Govee lights come back by themselves.** Lumina used to look for Govee lights once when it started and then gave up. It now remembers your lights and keeps trying until they answer, so they return after a restart, sleep, a lock or a Wi-Fi hiccup without pressing Rescan.
 
-**Fix: keyboard picked up by two programs at once.** Lumina used to stop waiting for OpenRGB too early. A keyboard that OpenRGB found a few seconds later was handed to Windows Dynamic Lighting while OpenRGB was also opening it, which could freeze both. Lumina now waits for every device OpenRGB had last time, and keeps Dynamic Lighting off devices that OpenRGB controls.
+**Fix: Govee lights staying on when you lock or shut down.** With a moving effect, the "off" message could be skipped, and a message lost over Wi-Fi was never sent again. Lumina now asks each light whether it really turned on or off, and repeats the message until it did.
 
-**Devices that OpenRGB finds late are picked up by themselves.** If OpenRGB finds a device after Lumina's scan, because it was slow to answer or you plugged it in, Lumina now rescans on its own. You no longer have to press Rescan.
+**Fix: wrong color after a Govee light turns on.** A light that is just switching on can ignore its first color. Lumina now sends it again.
 
-**Fix: OpenRGB's old log files piling up.** OpenRGB's older logs were locked so that nothing could read or delete them. They're repaired now, and OpenRGB clears out old logs as it should.
+**Govee lights you've switched off in Lumina are left alone.** Locking the PC used to turn those off too, and nothing turned them back on.
 
 See the [changelog](CHANGELOG.md) for every version.
 <!-- whats-new:end -->
